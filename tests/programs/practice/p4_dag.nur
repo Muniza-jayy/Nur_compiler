@@ -1,0 +1,5 @@
+## Phase 4 practice: DAG (shared subexpressions)
+bidaya Dag {
+    adad a = 1; adad b = 2; adad c = 3; adad d = 4;
+    adad x = a + a * (b - c) + (b - c) * d;
+} nihaya

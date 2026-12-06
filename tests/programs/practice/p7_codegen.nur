@@ -1,0 +1,12 @@
+## Phase 7 practice: registers, instruction costs, peephole
+## run with:  --input "1 2 5 3"
+bidaya Hadaf {
+    adad a, b, c, d, e;
+    iqra(a, b, c, d);
+    e = (a + b) * (c - d) + (a + b) * 4;    ## needs several registers; * 4 becomes SHL
+    adad f = e - (c - d);
+    likull (adad i = 0; i < 3; i += 1) {    ## i += 1 becomes INC
+        f += i;
+    }
+    itba(e, " ", f);
+} nihaya

@@ -1,0 +1,6 @@
+bidaya Safar {
+    adad a;
+    iqra(a);
+    adad x = a + a * 2;
+    itba(x);
+} nihaya

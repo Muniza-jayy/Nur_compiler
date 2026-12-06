@@ -1,0 +1,89 @@
+#*
+   Nur demo program: covers every mandatory construct
+*#
+bidaya NurDemo {
+
+    ## ---------- functions ----------
+    dalla adad jama(adad a, adad b) {
+        arji a + b;
+    }
+
+    dalla ashri jama(ashri a, ashri b) {      ## overloaded
+        arji a + b;
+    }
+
+    dalla adad factorial(adad n) {
+        idha (n <= 1) {
+            arji 1;
+        }
+        arji n * factorial(n - 1);
+    }
+
+    dalla farigh salam(nass naam) {
+        itba("Salam, " + naam + "!");
+    }
+
+    ## ---------- main program ----------
+    adad umr;
+    ashri tool = 5.7;
+    harf grade = 'A';
+    nass naam = "Ali";
+    mantiqi talib = sahih;
+    adad marks[5] = {70, 85, 40, 90, 66};
+
+    salam(naam);
+    itba("Umr likhiye:");               ## "enter age"
+     
+    iqra(umr);
+ itba("age: " + umr);
+    ## if / else-if / else + logical operators
+    idha (umr >= 18 wa talib) {
+        itba("Baligh talib");           ## adult student
+    } illa idha (umr >= 18 aw laysa talib) {
+        itba("Baligh");
+    } illa {
+        itba("Saghir");                 ## minor
+    }
+
+    ## for loop + arrays
+    adad total = 0;
+    likull (adad i = 0; i < 5; i += 1) {
+        idha (marks[i] < 50) {
+            istamir;                    ## skip failing marks
+        }
+        total += marks[i];
+    }
+    itba("Total: ", total);
+
+    ## while loop
+    adad n = 3;
+    talama (n > 0) {
+        itba("n = ", n);
+        n -= 1;
+    }
+
+    ## do-while loop
+    adad k = 0;
+    ifal {
+        k += 2;
+    } talama (k < 10);
+
+    ## switch
+    ikhtar (grade) {
+        hala 'A':
+            itba("Mumtaz");             ## excellent
+            qif;
+        hala 'B':
+            itba("Jayyid");             ## good
+            qif;
+        iftirad:
+            itba("Maqbul");             ## acceptable
+    }
+
+    ## function calls, overloading, casts
+    itba("jama(2,3) = ", jama(2, 3));
+    itba("jama(1.5,2.5) = ", jama(1.5, 2.5));
+    itba("5! = ", factorial(5));
+    itba("adad(tool) = ", adad(tool));
+
+} nihaya

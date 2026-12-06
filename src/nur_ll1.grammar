@@ -1,0 +1,108 @@
+# ============================================================================
+# Nur — LL(1) grammar (after left-recursion elimination and left factoring)
+#
+# Format:   lhs -> symbols | symbols | ε
+#   * The first rule's left side is the start symbol.
+#   * Any symbol that never appears on a left side is a TERMINAL.
+#     Terminals are the token texts (idha, {, >=, ...) or token classes
+#     (IDENTIFIER, INT_LIT, FLOAT_LIT, CHAR_LIT, STRING_LIT, BOOL_LIT).
+#   * ε is the empty string.
+#
+# grammar_tools.py reads this file, computes FIRST/FOLLOW and the LL(1)
+# table, and reports any conflicts (there are none: the grammar is LL(1)).
+# ============================================================================
+
+program         -> bidaya IDENTIFIER { top_list } nihaya
+top_list        -> top_item top_list | ε
+top_item        -> function_def | statement
+
+# ---------- functions ----------
+function_def    -> dalla return_type IDENTIFIER ( param_list ) block
+return_type     -> type | farigh
+type            -> adad | ashri | harf | nass | mantiqi
+param_list      -> param params_tail | ε
+params_tail     -> , param params_tail | ε
+param           -> type IDENTIFIER
+
+# ---------- blocks and statements ----------
+block           -> { stmt_list }
+stmt_list       -> statement stmt_list | ε
+statement       -> declaration ;
+                 | IDENTIFIER id_stmt_tail ;
+                 | if_stmt
+                 | switch_stmt
+                 | for_stmt
+                 | while_stmt
+                 | do_while_stmt
+                 | jump_stmt
+                 | print_stmt
+                 | input_stmt
+                 | block
+id_stmt_tail    -> ( arg_list ) | index_opt assign_op expr
+index_opt       -> [ expr ] | ε
+
+# ---------- declarations and arrays ----------
+declaration     -> type declarator decl_tail
+decl_tail       -> , declarator decl_tail | ε
+declarator      -> IDENTIFIER declarator_rest
+declarator_rest -> = expr | [ array_rest | ε
+array_rest      -> INT_LIT ] array_init_opt | ] = array_init
+array_init_opt  -> = array_init | ε
+array_init      -> { expr_list }
+expr_list       -> expr expr_list_tail
+expr_list_tail  -> , expr expr_list_tail | ε
+
+# ---------- assignment and calls ----------
+assignment      -> IDENTIFIER index_opt assign_op expr
+assign_op       -> = | += | -= | *= | /= | %=
+arg_list        -> expr_list | ε
+
+# ---------- conditional ----------
+if_stmt         -> idha ( expr ) block else_part
+else_part       -> illa else_tail | ε
+else_tail       -> block | if_stmt
+
+# ---------- switch ----------
+switch_stmt     -> ikhtar ( expr ) { case_list default_part }
+case_list       -> case_clause case_list | ε
+case_clause     -> hala case_const : stmt_list
+default_part    -> iftirad : stmt_list | ε
+case_const      -> INT_LIT | - INT_LIT | CHAR_LIT
+
+# ---------- loops ----------
+for_stmt        -> likull ( for_init ; opt_expr ; for_update ) block
+for_init        -> type IDENTIFIER = expr | assignment | ε
+for_update      -> assignment | ε
+opt_expr        -> expr | ε
+while_stmt      -> talama ( expr ) block
+do_while_stmt   -> ifal block talama ( expr ) ;
+
+# ---------- jumps and I/O ----------
+jump_stmt       -> qif ; | istamir ; | arji opt_expr ;
+print_stmt      -> itba ( expr_list ) ;
+input_stmt      -> iqra ( lvalue lvalue_tail ) ;
+lvalue          -> IDENTIFIER index_opt
+lvalue_tail     -> , lvalue lvalue_tail | ε
+
+# ---------- expressions (left recursion removed) ----------
+expr            -> and_expr expr'
+expr'           -> aw and_expr expr' | ε
+and_expr        -> eq_expr and_expr'
+and_expr'       -> wa eq_expr and_expr' | ε
+eq_expr         -> rel_expr eq_expr'
+eq_expr'        -> eq_op rel_expr eq_expr' | ε
+rel_expr        -> add_expr rel_expr'
+rel_expr'       -> rel_op add_expr rel_expr' | ε
+add_expr        -> mul_expr add_expr'
+add_expr'       -> add_op mul_expr add_expr' | ε
+mul_expr        -> unary_expr mul_expr'
+mul_expr'       -> mul_op unary_expr mul_expr' | ε
+unary_expr      -> - unary_expr | laysa unary_expr | primary
+primary         -> literal | IDENTIFIER id_tail | type ( expr ) | ( expr )
+id_tail         -> [ expr ] | ( arg_list ) | ε
+
+eq_op           -> == | !=
+rel_op          -> < | <= | > | >=
+add_op          -> + | -
+mul_op          -> * | / | %
+literal         -> INT_LIT | FLOAT_LIT | CHAR_LIT | STRING_LIT | BOOL_LIT

@@ -1,0 +1,43 @@
+DANGLING-ELSE AS A SHIFT-REDUCE CONFLICT
+=========================================
+Ambiguous C-style grammar  (i = if (cond), e = else, a = other statement):
+S -> i S e S | i S | a
+
+SLR(1) table:
+          ACTION             GOTO
+state  i     e    a    $   |  S
+-------------------------------
+  0    s2         s3       |  1
+  1                   acc  |   
+  2    s2         s3       |  4
+  3          r3        r3  |   
+  4        s5/r2       r2  |   
+  5    s2         s3       |  6
+  6          r1        r1  |   
+
+Conflicts found:
+  state 4, on 'e': shift-reduce (s5/r2)
+
+With "i i a" on the stack and 'e' (else) next, the parser can
+  * SHIFT 'e'  → the else belongs to the INNER if     (nearest-if rule)
+  * REDUCE S -> i S → the else belongs to the OUTER if
+YACC/Bison resolve this by preferring SHIFT. Parse of  i i a e a  with
+"prefer shift":
+STEP  STACK                  INPUT        ACTION
+------------------------------------------------
+1     0                      i i a e a $  shift 2
+2     0 i 2                  i a e a $    shift 2
+3     0 i 2 i 2              a e a $      shift 3
+4     0 i 2 i 2 a 3          e a $        reduce S -> a
+5     0 i 2 i 2 S 4          e a $        shift 5  (conflict s5/r2 → shift)
+6     0 i 2 i 2 S 4 e 5      a $          shift 3
+7     0 i 2 i 2 S 4 e 5 a 3  $            reduce S -> a
+8     0 i 2 i 2 S 4 e 5 S 6  $            reduce S -> i S e S
+9     0 i 2 S 4              $            reduce S -> i S
+10    0 S 1                  $            accept
+
+Result: ACCEPTED: the else was attached to the inner if.
+
+How Nur avoids it entirely: bodies must be blocks, so the grammar is
+  if_stmt -> idha ( expr ) block else_part      block -> { stmt_list }
+and the braces decide which idha an illa belongs to (no conflict at all).

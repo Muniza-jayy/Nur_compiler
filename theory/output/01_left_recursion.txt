@@ -1,0 +1,15 @@
+LEFT-RECURSION ELIMINATION
+===========================
+Rule:  A -> A α | β    becomes    A -> β A'     A' -> α A' | ε
+
+Original grammar (left-recursive, from Phase 1):
+E -> E + T | T
+T -> T * F | F
+F -> ( E ) | id
+
+After elimination (computed):
+E -> T E'
+E' -> + T E' | ε
+T -> F T'
+T' -> * F T' | ε
+F -> ( E ) | id

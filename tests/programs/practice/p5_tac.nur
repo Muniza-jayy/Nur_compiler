@@ -1,0 +1,37 @@
+## Phase 5 practice: one of every construct, to read its three-address code
+bidaya Darmiyani {
+    dalla adad murabba(adad n) {          ## function definition + return
+        arji n * n;
+    }
+
+    adad a = 5, b = 3;                    ## declarations
+    ashri f = a * 2.5;                    ## arithmetic + implicit conversion (adad -> ashri)
+    adad arr[3] = {1, 2, 3};              ## array declaration + initialization
+    arr[1] = arr[0] + arr[2];             ## array indexing
+
+    idha (a > b wa b > 0) {               ## if-else, short-circuit 'wa'
+        idha (a == 5) {                   ## nested if
+            itba("panch");
+        }
+    } illa {
+        itba("chhota");
+    }
+
+    ikhtar (b) {                          ## switch-case with default
+        hala 1: itba("ek"); qif;
+        hala 3: itba("teen"); qif;
+        iftirad: itba("koi aur");
+    }
+
+    likull (adad i = 0; i < 3; i += 1) {  ## for loop
+        itba(arr[i]);
+    }
+    talama (a > 3) {                      ## while loop
+        a -= 1;
+    }
+    ifal {                                ## do-while loop
+        b += 1;
+    } talama (b < 5);
+
+    itba(murabba(a), " ", f);             ## function call
+} nihaya

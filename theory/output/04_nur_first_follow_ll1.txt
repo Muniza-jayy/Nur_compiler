@@ -1,0 +1,538 @@
+FULL NUR GRAMMAR: FIRST, FOLLOW, LL(1) TABLE
+===========================================
+Grammar file: src/nur_ll1.grammar
+Non-terminals: 65   Terminals: 57   Productions: 136
+
+LL(1) conflicts: 0  →  the Nur grammar IS LL(1)
+
+FIRST and FOLLOW sets:
+NON-TERMINAL     FIRST                                                                                                            FOLLOW
+----------------------------------------------------------------------------------------------------------------------------------------
+program          { bidaya }                                                                                                       { $ }
+top_list         { IDENTIFIER adad arji ashri dalla harf idha ifal ikhtar iqra istamir itba likull mantiqi nass qif talama { ε }  { } }
+top_item         { IDENTIFIER adad arji ashri dalla harf idha ifal ikhtar iqra istamir itba likull mantiqi nass qif talama { }    { IDENTIFIER adad arji ashri dalla harf idha ifal ikhtar iqra istamir itba likull mantiqi nass qif talama { } }
+function_def     { dalla }                                                                                                        { IDENTIFIER adad arji ashri dalla harf idha ifal ikhtar iqra istamir itba likull mantiqi nass qif talama { } }
+return_type      { adad ashri farigh harf mantiqi nass }                                                                          { IDENTIFIER }
+type             { adad ashri harf mantiqi nass }                                                                                 { ( IDENTIFIER }
+param_list       { adad ashri harf mantiqi nass ε }                                                                               { ) }
+params_tail      { , ε }                                                                                                          { ) }
+param            { adad ashri harf mantiqi nass }                                                                                 { ) , }
+block            { { }                                                                                                            { IDENTIFIER adad arji ashri dalla hala harf idha ifal iftirad ikhtar illa iqra istamir itba likull mantiqi nass qif talama { } }
+stmt_list        { IDENTIFIER adad arji ashri harf idha ifal ikhtar iqra istamir itba likull mantiqi nass qif talama { ε }        { hala iftirad } }
+statement        { IDENTIFIER adad arji ashri harf idha ifal ikhtar iqra istamir itba likull mantiqi nass qif talama { }          { IDENTIFIER adad arji ashri dalla hala harf idha ifal iftirad ikhtar iqra istamir itba likull mantiqi nass qif talama { } }
+id_stmt_tail     { %= ( *= += -= /= = [ }                                                                                         { ; }
+index_opt        { [ ε }                                                                                                          { %= ) *= += , -= /= = }
+declaration      { adad ashri harf mantiqi nass }                                                                                 { ; }
+decl_tail        { , ε }                                                                                                          { ; }
+declarator       { IDENTIFIER }                                                                                                   { , ; }
+declarator_rest  { = [ ε }                                                                                                        { , ; }
+array_rest       { INT_LIT ] }                                                                                                    { , ; }
+array_init_opt   { = ε }                                                                                                          { , ; }
+array_init       { { }                                                                                                            { , ; }
+expr_list        { ( - BOOL_LIT CHAR_LIT FLOAT_LIT IDENTIFIER INT_LIT STRING_LIT adad ashri harf laysa mantiqi nass }             { ) } }
+expr_list_tail   { , ε }                                                                                                          { ) } }
+assignment       { IDENTIFIER }                                                                                                   { ) ; }
+assign_op        { %= *= += -= /= = }                                                                                             { ( - BOOL_LIT CHAR_LIT FLOAT_LIT IDENTIFIER INT_LIT STRING_LIT adad ashri harf laysa mantiqi nass }
+arg_list         { ( - BOOL_LIT CHAR_LIT FLOAT_LIT IDENTIFIER INT_LIT STRING_LIT adad ashri harf laysa mantiqi nass ε }           { ) }
+if_stmt          { idha }                                                                                                         { IDENTIFIER adad arji ashri dalla hala harf idha ifal iftirad ikhtar iqra istamir itba likull mantiqi nass qif talama { } }
+else_part        { illa ε }                                                                                                       { IDENTIFIER adad arji ashri dalla hala harf idha ifal iftirad ikhtar iqra istamir itba likull mantiqi nass qif talama { } }
+else_tail        { idha { }                                                                                                       { IDENTIFIER adad arji ashri dalla hala harf idha ifal iftirad ikhtar iqra istamir itba likull mantiqi nass qif talama { } }
+switch_stmt      { ikhtar }                                                                                                       { IDENTIFIER adad arji ashri dalla hala harf idha ifal iftirad ikhtar iqra istamir itba likull mantiqi nass qif talama { } }
+case_list        { hala ε }                                                                                                       { iftirad } }
+case_clause      { hala }                                                                                                         { hala iftirad } }
+default_part     { iftirad ε }                                                                                                    { } }
+case_const       { - CHAR_LIT INT_LIT }                                                                                           { : }
+for_stmt         { likull }                                                                                                       { IDENTIFIER adad arji ashri dalla hala harf idha ifal iftirad ikhtar iqra istamir itba likull mantiqi nass qif talama { } }
+for_init         { IDENTIFIER adad ashri harf mantiqi nass ε }                                                                    { ; }
+for_update       { IDENTIFIER ε }                                                                                                 { ) }
+opt_expr         { ( - BOOL_LIT CHAR_LIT FLOAT_LIT IDENTIFIER INT_LIT STRING_LIT adad ashri harf laysa mantiqi nass ε }           { ; }
+while_stmt       { talama }                                                                                                       { IDENTIFIER adad arji ashri dalla hala harf idha ifal iftirad ikhtar iqra istamir itba likull mantiqi nass qif talama { } }
+do_while_stmt    { ifal }                                                                                                         { IDENTIFIER adad arji ashri dalla hala harf idha ifal iftirad ikhtar iqra istamir itba likull mantiqi nass qif talama { } }
+jump_stmt        { arji istamir qif }                                                                                             { IDENTIFIER adad arji ashri dalla hala harf idha ifal iftirad ikhtar iqra istamir itba likull mantiqi nass qif talama { } }
+print_stmt       { itba }                                                                                                         { IDENTIFIER adad arji ashri dalla hala harf idha ifal iftirad ikhtar iqra istamir itba likull mantiqi nass qif talama { } }
+input_stmt       { iqra }                                                                                                         { IDENTIFIER adad arji ashri dalla hala harf idha ifal iftirad ikhtar iqra istamir itba likull mantiqi nass qif talama { } }
+lvalue           { IDENTIFIER }                                                                                                   { ) , }
+lvalue_tail      { , ε }                                                                                                          { ) }
+expr             { ( - BOOL_LIT CHAR_LIT FLOAT_LIT IDENTIFIER INT_LIT STRING_LIT adad ashri harf laysa mantiqi nass }             { ) , ; ] } }
+expr'            { aw ε }                                                                                                         { ) , ; ] } }
+and_expr         { ( - BOOL_LIT CHAR_LIT FLOAT_LIT IDENTIFIER INT_LIT STRING_LIT adad ashri harf laysa mantiqi nass }             { ) , ; ] aw } }
+and_expr'        { wa ε }                                                                                                         { ) , ; ] aw } }
+eq_expr          { ( - BOOL_LIT CHAR_LIT FLOAT_LIT IDENTIFIER INT_LIT STRING_LIT adad ashri harf laysa mantiqi nass }             { ) , ; ] aw wa } }
+eq_expr'         { != == ε }                                                                                                      { ) , ; ] aw wa } }
+rel_expr         { ( - BOOL_LIT CHAR_LIT FLOAT_LIT IDENTIFIER INT_LIT STRING_LIT adad ashri harf laysa mantiqi nass }             { != ) , ; == ] aw wa } }
+rel_expr'        { < <= > >= ε }                                                                                                  { != ) , ; == ] aw wa } }
+add_expr         { ( - BOOL_LIT CHAR_LIT FLOAT_LIT IDENTIFIER INT_LIT STRING_LIT adad ashri harf laysa mantiqi nass }             { != ) , ; < <= == > >= ] aw wa } }
+add_expr'        { + - ε }                                                                                                        { != ) , ; < <= == > >= ] aw wa } }
+mul_expr         { ( - BOOL_LIT CHAR_LIT FLOAT_LIT IDENTIFIER INT_LIT STRING_LIT adad ashri harf laysa mantiqi nass }             { != ) + , - ; < <= == > >= ] aw wa } }
+mul_expr'        { % * / ε }                                                                                                      { != ) + , - ; < <= == > >= ] aw wa } }
+unary_expr       { ( - BOOL_LIT CHAR_LIT FLOAT_LIT IDENTIFIER INT_LIT STRING_LIT adad ashri harf laysa mantiqi nass }             { != % ) * + , - / ; < <= == > >= ] aw wa } }
+primary          { ( BOOL_LIT CHAR_LIT FLOAT_LIT IDENTIFIER INT_LIT STRING_LIT adad ashri harf mantiqi nass }                     { != % ) * + , - / ; < <= == > >= ] aw wa } }
+id_tail          { ( [ ε }                                                                                                        { != % ) * + , - / ; < <= == > >= ] aw wa } }
+eq_op            { != == }                                                                                                        { ( - BOOL_LIT CHAR_LIT FLOAT_LIT IDENTIFIER INT_LIT STRING_LIT adad ashri harf laysa mantiqi nass }
+rel_op           { < <= > >= }                                                                                                    { ( - BOOL_LIT CHAR_LIT FLOAT_LIT IDENTIFIER INT_LIT STRING_LIT adad ashri harf laysa mantiqi nass }
+add_op           { + - }                                                                                                          { ( - BOOL_LIT CHAR_LIT FLOAT_LIT IDENTIFIER INT_LIT STRING_LIT adad ashri harf laysa mantiqi nass }
+mul_op           { % * / }                                                                                                        { ( - BOOL_LIT CHAR_LIT FLOAT_LIT IDENTIFIER INT_LIT STRING_LIT adad ashri harf laysa mantiqi nass }
+literal          { BOOL_LIT CHAR_LIT FLOAT_LIT INT_LIT STRING_LIT }                                                               { != % ) * + , - / ; < <= == > >= ] aw wa } }
+
+LL(1) table entries M[A, a] = production  (459 non-empty cells):
+A                a           PRODUCTION
+---------------------------------------
+program          bidaya      program -> bidaya IDENTIFIER { top_list } nihaya
+top_list         IDENTIFIER  top_list -> top_item top_list
+top_list         adad        top_list -> top_item top_list
+top_list         arji        top_list -> top_item top_list
+top_list         ashri       top_list -> top_item top_list
+top_list         dalla       top_list -> top_item top_list
+top_list         harf        top_list -> top_item top_list
+top_list         idha        top_list -> top_item top_list
+top_list         ifal        top_list -> top_item top_list
+top_list         ikhtar      top_list -> top_item top_list
+top_list         iqra        top_list -> top_item top_list
+top_list         istamir     top_list -> top_item top_list
+top_list         itba        top_list -> top_item top_list
+top_list         likull      top_list -> top_item top_list
+top_list         mantiqi     top_list -> top_item top_list
+top_list         nass        top_list -> top_item top_list
+top_list         qif         top_list -> top_item top_list
+top_list         talama      top_list -> top_item top_list
+top_list         {           top_list -> top_item top_list
+top_list         }           top_list -> ε
+top_item         IDENTIFIER  top_item -> statement
+top_item         adad        top_item -> statement
+top_item         arji        top_item -> statement
+top_item         ashri       top_item -> statement
+top_item         dalla       top_item -> function_def
+top_item         harf        top_item -> statement
+top_item         idha        top_item -> statement
+top_item         ifal        top_item -> statement
+top_item         ikhtar      top_item -> statement
+top_item         iqra        top_item -> statement
+top_item         istamir     top_item -> statement
+top_item         itba        top_item -> statement
+top_item         likull      top_item -> statement
+top_item         mantiqi     top_item -> statement
+top_item         nass        top_item -> statement
+top_item         qif         top_item -> statement
+top_item         talama      top_item -> statement
+top_item         {           top_item -> statement
+function_def     dalla       function_def -> dalla return_type IDENTIFIER ( param_list ) block
+return_type      adad        return_type -> type
+return_type      ashri       return_type -> type
+return_type      farigh      return_type -> farigh
+return_type      harf        return_type -> type
+return_type      mantiqi     return_type -> type
+return_type      nass        return_type -> type
+type             adad        type -> adad
+type             ashri       type -> ashri
+type             harf        type -> harf
+type             mantiqi     type -> mantiqi
+type             nass        type -> nass
+param_list       )           param_list -> ε
+param_list       adad        param_list -> param params_tail
+param_list       ashri       param_list -> param params_tail
+param_list       harf        param_list -> param params_tail
+param_list       mantiqi     param_list -> param params_tail
+param_list       nass        param_list -> param params_tail
+params_tail      )           params_tail -> ε
+params_tail      ,           params_tail -> , param params_tail
+param            adad        param -> type IDENTIFIER
+param            ashri       param -> type IDENTIFIER
+param            harf        param -> type IDENTIFIER
+param            mantiqi     param -> type IDENTIFIER
+param            nass        param -> type IDENTIFIER
+block            {           block -> { stmt_list }
+stmt_list        IDENTIFIER  stmt_list -> statement stmt_list
+stmt_list        adad        stmt_list -> statement stmt_list
+stmt_list        arji        stmt_list -> statement stmt_list
+stmt_list        ashri       stmt_list -> statement stmt_list
+stmt_list        hala        stmt_list -> ε
+stmt_list        harf        stmt_list -> statement stmt_list
+stmt_list        idha        stmt_list -> statement stmt_list
+stmt_list        ifal        stmt_list -> statement stmt_list
+stmt_list        iftirad     stmt_list -> ε
+stmt_list        ikhtar      stmt_list -> statement stmt_list
+stmt_list        iqra        stmt_list -> statement stmt_list
+stmt_list        istamir     stmt_list -> statement stmt_list
+stmt_list        itba        stmt_list -> statement stmt_list
+stmt_list        likull      stmt_list -> statement stmt_list
+stmt_list        mantiqi     stmt_list -> statement stmt_list
+stmt_list        nass        stmt_list -> statement stmt_list
+stmt_list        qif         stmt_list -> statement stmt_list
+stmt_list        talama      stmt_list -> statement stmt_list
+stmt_list        {           stmt_list -> statement stmt_list
+stmt_list        }           stmt_list -> ε
+statement        IDENTIFIER  statement -> IDENTIFIER id_stmt_tail ;
+statement        adad        statement -> declaration ;
+statement        arji        statement -> jump_stmt
+statement        ashri       statement -> declaration ;
+statement        harf        statement -> declaration ;
+statement        idha        statement -> if_stmt
+statement        ifal        statement -> do_while_stmt
+statement        ikhtar      statement -> switch_stmt
+statement        iqra        statement -> input_stmt
+statement        istamir     statement -> jump_stmt
+statement        itba        statement -> print_stmt
+statement        likull      statement -> for_stmt
+statement        mantiqi     statement -> declaration ;
+statement        nass        statement -> declaration ;
+statement        qif         statement -> jump_stmt
+statement        talama      statement -> while_stmt
+statement        {           statement -> block
+id_stmt_tail     %=          id_stmt_tail -> index_opt assign_op expr
+id_stmt_tail     (           id_stmt_tail -> ( arg_list )
+id_stmt_tail     *=          id_stmt_tail -> index_opt assign_op expr
+id_stmt_tail     +=          id_stmt_tail -> index_opt assign_op expr
+id_stmt_tail     -=          id_stmt_tail -> index_opt assign_op expr
+id_stmt_tail     /=          id_stmt_tail -> index_opt assign_op expr
+id_stmt_tail     =           id_stmt_tail -> index_opt assign_op expr
+id_stmt_tail     [           id_stmt_tail -> index_opt assign_op expr
+index_opt        %=          index_opt -> ε
+index_opt        )           index_opt -> ε
+index_opt        *=          index_opt -> ε
+index_opt        +=          index_opt -> ε
+index_opt        ,           index_opt -> ε
+index_opt        -=          index_opt -> ε
+index_opt        /=          index_opt -> ε
+index_opt        =           index_opt -> ε
+index_opt        [           index_opt -> [ expr ]
+declaration      adad        declaration -> type declarator decl_tail
+declaration      ashri       declaration -> type declarator decl_tail
+declaration      harf        declaration -> type declarator decl_tail
+declaration      mantiqi     declaration -> type declarator decl_tail
+declaration      nass        declaration -> type declarator decl_tail
+decl_tail        ,           decl_tail -> , declarator decl_tail
+decl_tail        ;           decl_tail -> ε
+declarator       IDENTIFIER  declarator -> IDENTIFIER declarator_rest
+declarator_rest  ,           declarator_rest -> ε
+declarator_rest  ;           declarator_rest -> ε
+declarator_rest  =           declarator_rest -> = expr
+declarator_rest  [           declarator_rest -> [ array_rest
+array_rest       INT_LIT     array_rest -> INT_LIT ] array_init_opt
+array_rest       ]           array_rest -> ] = array_init
+array_init_opt   ,           array_init_opt -> ε
+array_init_opt   ;           array_init_opt -> ε
+array_init_opt   =           array_init_opt -> = array_init
+array_init       {           array_init -> { expr_list }
+expr_list        (           expr_list -> expr expr_list_tail
+expr_list        -           expr_list -> expr expr_list_tail
+expr_list        BOOL_LIT    expr_list -> expr expr_list_tail
+expr_list        CHAR_LIT    expr_list -> expr expr_list_tail
+expr_list        FLOAT_LIT   expr_list -> expr expr_list_tail
+expr_list        IDENTIFIER  expr_list -> expr expr_list_tail
+expr_list        INT_LIT     expr_list -> expr expr_list_tail
+expr_list        STRING_LIT  expr_list -> expr expr_list_tail
+expr_list        adad        expr_list -> expr expr_list_tail
+expr_list        ashri       expr_list -> expr expr_list_tail
+expr_list        harf        expr_list -> expr expr_list_tail
+expr_list        laysa       expr_list -> expr expr_list_tail
+expr_list        mantiqi     expr_list -> expr expr_list_tail
+expr_list        nass        expr_list -> expr expr_list_tail
+expr_list_tail   )           expr_list_tail -> ε
+expr_list_tail   ,           expr_list_tail -> , expr expr_list_tail
+expr_list_tail   }           expr_list_tail -> ε
+assignment       IDENTIFIER  assignment -> IDENTIFIER index_opt assign_op expr
+assign_op        %=          assign_op -> %=
+assign_op        *=          assign_op -> *=
+assign_op        +=          assign_op -> +=
+assign_op        -=          assign_op -> -=
+assign_op        /=          assign_op -> /=
+assign_op        =           assign_op -> =
+arg_list         (           arg_list -> expr_list
+arg_list         )           arg_list -> ε
+arg_list         -           arg_list -> expr_list
+arg_list         BOOL_LIT    arg_list -> expr_list
+arg_list         CHAR_LIT    arg_list -> expr_list
+arg_list         FLOAT_LIT   arg_list -> expr_list
+arg_list         IDENTIFIER  arg_list -> expr_list
+arg_list         INT_LIT     arg_list -> expr_list
+arg_list         STRING_LIT  arg_list -> expr_list
+arg_list         adad        arg_list -> expr_list
+arg_list         ashri       arg_list -> expr_list
+arg_list         harf        arg_list -> expr_list
+arg_list         laysa       arg_list -> expr_list
+arg_list         mantiqi     arg_list -> expr_list
+arg_list         nass        arg_list -> expr_list
+if_stmt          idha        if_stmt -> idha ( expr ) block else_part
+else_part        IDENTIFIER  else_part -> ε
+else_part        adad        else_part -> ε
+else_part        arji        else_part -> ε
+else_part        ashri       else_part -> ε
+else_part        dalla       else_part -> ε
+else_part        hala        else_part -> ε
+else_part        harf        else_part -> ε
+else_part        idha        else_part -> ε
+else_part        ifal        else_part -> ε
+else_part        iftirad     else_part -> ε
+else_part        ikhtar      else_part -> ε
+else_part        illa        else_part -> illa else_tail
+else_part        iqra        else_part -> ε
+else_part        istamir     else_part -> ε
+else_part        itba        else_part -> ε
+else_part        likull      else_part -> ε
+else_part        mantiqi     else_part -> ε
+else_part        nass        else_part -> ε
+else_part        qif         else_part -> ε
+else_part        talama      else_part -> ε
+else_part        {           else_part -> ε
+else_part        }           else_part -> ε
+else_tail        idha        else_tail -> if_stmt
+else_tail        {           else_tail -> block
+switch_stmt      ikhtar      switch_stmt -> ikhtar ( expr ) { case_list default_part }
+case_list        hala        case_list -> case_clause case_list
+case_list        iftirad     case_list -> ε
+case_list        }           case_list -> ε
+case_clause      hala        case_clause -> hala case_const : stmt_list
+default_part     iftirad     default_part -> iftirad : stmt_list
+default_part     }           default_part -> ε
+case_const       -           case_const -> - INT_LIT
+case_const       CHAR_LIT    case_const -> CHAR_LIT
+case_const       INT_LIT     case_const -> INT_LIT
+for_stmt         likull      for_stmt -> likull ( for_init ; opt_expr ; for_update ) block
+for_init         ;           for_init -> ε
+for_init         IDENTIFIER  for_init -> assignment
+for_init         adad        for_init -> type IDENTIFIER = expr
+for_init         ashri       for_init -> type IDENTIFIER = expr
+for_init         harf        for_init -> type IDENTIFIER = expr
+for_init         mantiqi     for_init -> type IDENTIFIER = expr
+for_init         nass        for_init -> type IDENTIFIER = expr
+for_update       )           for_update -> ε
+for_update       IDENTIFIER  for_update -> assignment
+opt_expr         (           opt_expr -> expr
+opt_expr         -           opt_expr -> expr
+opt_expr         ;           opt_expr -> ε
+opt_expr         BOOL_LIT    opt_expr -> expr
+opt_expr         CHAR_LIT    opt_expr -> expr
+opt_expr         FLOAT_LIT   opt_expr -> expr
+opt_expr         IDENTIFIER  opt_expr -> expr
+opt_expr         INT_LIT     opt_expr -> expr
+opt_expr         STRING_LIT  opt_expr -> expr
+opt_expr         adad        opt_expr -> expr
+opt_expr         ashri       opt_expr -> expr
+opt_expr         harf        opt_expr -> expr
+opt_expr         laysa       opt_expr -> expr
+opt_expr         mantiqi     opt_expr -> expr
+opt_expr         nass        opt_expr -> expr
+while_stmt       talama      while_stmt -> talama ( expr ) block
+do_while_stmt    ifal        do_while_stmt -> ifal block talama ( expr ) ;
+jump_stmt        arji        jump_stmt -> arji opt_expr ;
+jump_stmt        istamir     jump_stmt -> istamir ;
+jump_stmt        qif         jump_stmt -> qif ;
+print_stmt       itba        print_stmt -> itba ( expr_list ) ;
+input_stmt       iqra        input_stmt -> iqra ( lvalue lvalue_tail ) ;
+lvalue           IDENTIFIER  lvalue -> IDENTIFIER index_opt
+lvalue_tail      )           lvalue_tail -> ε
+lvalue_tail      ,           lvalue_tail -> , lvalue lvalue_tail
+expr             (           expr -> and_expr expr'
+expr             -           expr -> and_expr expr'
+expr             BOOL_LIT    expr -> and_expr expr'
+expr             CHAR_LIT    expr -> and_expr expr'
+expr             FLOAT_LIT   expr -> and_expr expr'
+expr             IDENTIFIER  expr -> and_expr expr'
+expr             INT_LIT     expr -> and_expr expr'
+expr             STRING_LIT  expr -> and_expr expr'
+expr             adad        expr -> and_expr expr'
+expr             ashri       expr -> and_expr expr'
+expr             harf        expr -> and_expr expr'
+expr             laysa       expr -> and_expr expr'
+expr             mantiqi     expr -> and_expr expr'
+expr             nass        expr -> and_expr expr'
+expr'            )           expr' -> ε
+expr'            ,           expr' -> ε
+expr'            ;           expr' -> ε
+expr'            ]           expr' -> ε
+expr'            aw          expr' -> aw and_expr expr'
+expr'            }           expr' -> ε
+and_expr         (           and_expr -> eq_expr and_expr'
+and_expr         -           and_expr -> eq_expr and_expr'
+and_expr         BOOL_LIT    and_expr -> eq_expr and_expr'
+and_expr         CHAR_LIT    and_expr -> eq_expr and_expr'
+and_expr         FLOAT_LIT   and_expr -> eq_expr and_expr'
+and_expr         IDENTIFIER  and_expr -> eq_expr and_expr'
+and_expr         INT_LIT     and_expr -> eq_expr and_expr'
+and_expr         STRING_LIT  and_expr -> eq_expr and_expr'
+and_expr         adad        and_expr -> eq_expr and_expr'
+and_expr         ashri       and_expr -> eq_expr and_expr'
+and_expr         harf        and_expr -> eq_expr and_expr'
+and_expr         laysa       and_expr -> eq_expr and_expr'
+and_expr         mantiqi     and_expr -> eq_expr and_expr'
+and_expr         nass        and_expr -> eq_expr and_expr'
+and_expr'        )           and_expr' -> ε
+and_expr'        ,           and_expr' -> ε
+and_expr'        ;           and_expr' -> ε
+and_expr'        ]           and_expr' -> ε
+and_expr'        aw          and_expr' -> ε
+and_expr'        wa          and_expr' -> wa eq_expr and_expr'
+and_expr'        }           and_expr' -> ε
+eq_expr          (           eq_expr -> rel_expr eq_expr'
+eq_expr          -           eq_expr -> rel_expr eq_expr'
+eq_expr          BOOL_LIT    eq_expr -> rel_expr eq_expr'
+eq_expr          CHAR_LIT    eq_expr -> rel_expr eq_expr'
+eq_expr          FLOAT_LIT   eq_expr -> rel_expr eq_expr'
+eq_expr          IDENTIFIER  eq_expr -> rel_expr eq_expr'
+eq_expr          INT_LIT     eq_expr -> rel_expr eq_expr'
+eq_expr          STRING_LIT  eq_expr -> rel_expr eq_expr'
+eq_expr          adad        eq_expr -> rel_expr eq_expr'
+eq_expr          ashri       eq_expr -> rel_expr eq_expr'
+eq_expr          harf        eq_expr -> rel_expr eq_expr'
+eq_expr          laysa       eq_expr -> rel_expr eq_expr'
+eq_expr          mantiqi     eq_expr -> rel_expr eq_expr'
+eq_expr          nass        eq_expr -> rel_expr eq_expr'
+eq_expr'         !=          eq_expr' -> eq_op rel_expr eq_expr'
+eq_expr'         )           eq_expr' -> ε
+eq_expr'         ,           eq_expr' -> ε
+eq_expr'         ;           eq_expr' -> ε
+eq_expr'         ==          eq_expr' -> eq_op rel_expr eq_expr'
+eq_expr'         ]           eq_expr' -> ε
+eq_expr'         aw          eq_expr' -> ε
+eq_expr'         wa          eq_expr' -> ε
+eq_expr'         }           eq_expr' -> ε
+rel_expr         (           rel_expr -> add_expr rel_expr'
+rel_expr         -           rel_expr -> add_expr rel_expr'
+rel_expr         BOOL_LIT    rel_expr -> add_expr rel_expr'
+rel_expr         CHAR_LIT    rel_expr -> add_expr rel_expr'
+rel_expr         FLOAT_LIT   rel_expr -> add_expr rel_expr'
+rel_expr         IDENTIFIER  rel_expr -> add_expr rel_expr'
+rel_expr         INT_LIT     rel_expr -> add_expr rel_expr'
+rel_expr         STRING_LIT  rel_expr -> add_expr rel_expr'
+rel_expr         adad        rel_expr -> add_expr rel_expr'
+rel_expr         ashri       rel_expr -> add_expr rel_expr'
+rel_expr         harf        rel_expr -> add_expr rel_expr'
+rel_expr         laysa       rel_expr -> add_expr rel_expr'
+rel_expr         mantiqi     rel_expr -> add_expr rel_expr'
+rel_expr         nass        rel_expr -> add_expr rel_expr'
+rel_expr'        !=          rel_expr' -> ε
+rel_expr'        )           rel_expr' -> ε
+rel_expr'        ,           rel_expr' -> ε
+rel_expr'        ;           rel_expr' -> ε
+rel_expr'        <           rel_expr' -> rel_op add_expr rel_expr'
+rel_expr'        <=          rel_expr' -> rel_op add_expr rel_expr'
+rel_expr'        ==          rel_expr' -> ε
+rel_expr'        >           rel_expr' -> rel_op add_expr rel_expr'
+rel_expr'        >=          rel_expr' -> rel_op add_expr rel_expr'
+rel_expr'        ]           rel_expr' -> ε
+rel_expr'        aw          rel_expr' -> ε
+rel_expr'        wa          rel_expr' -> ε
+rel_expr'        }           rel_expr' -> ε
+add_expr         (           add_expr -> mul_expr add_expr'
+add_expr         -           add_expr -> mul_expr add_expr'
+add_expr         BOOL_LIT    add_expr -> mul_expr add_expr'
+add_expr         CHAR_LIT    add_expr -> mul_expr add_expr'
+add_expr         FLOAT_LIT   add_expr -> mul_expr add_expr'
+add_expr         IDENTIFIER  add_expr -> mul_expr add_expr'
+add_expr         INT_LIT     add_expr -> mul_expr add_expr'
+add_expr         STRING_LIT  add_expr -> mul_expr add_expr'
+add_expr         adad        add_expr -> mul_expr add_expr'
+add_expr         ashri       add_expr -> mul_expr add_expr'
+add_expr         harf        add_expr -> mul_expr add_expr'
+add_expr         laysa       add_expr -> mul_expr add_expr'
+add_expr         mantiqi     add_expr -> mul_expr add_expr'
+add_expr         nass        add_expr -> mul_expr add_expr'
+add_expr'        !=          add_expr' -> ε
+add_expr'        )           add_expr' -> ε
+add_expr'        +           add_expr' -> add_op mul_expr add_expr'
+add_expr'        ,           add_expr' -> ε
+add_expr'        -           add_expr' -> add_op mul_expr add_expr'
+add_expr'        ;           add_expr' -> ε
+add_expr'        <           add_expr' -> ε
+add_expr'        <=          add_expr' -> ε
+add_expr'        ==          add_expr' -> ε
+add_expr'        >           add_expr' -> ε
+add_expr'        >=          add_expr' -> ε
+add_expr'        ]           add_expr' -> ε
+add_expr'        aw          add_expr' -> ε
+add_expr'        wa          add_expr' -> ε
+add_expr'        }           add_expr' -> ε
+mul_expr         (           mul_expr -> unary_expr mul_expr'
+mul_expr         -           mul_expr -> unary_expr mul_expr'
+mul_expr         BOOL_LIT    mul_expr -> unary_expr mul_expr'
+mul_expr         CHAR_LIT    mul_expr -> unary_expr mul_expr'
+mul_expr         FLOAT_LIT   mul_expr -> unary_expr mul_expr'
+mul_expr         IDENTIFIER  mul_expr -> unary_expr mul_expr'
+mul_expr         INT_LIT     mul_expr -> unary_expr mul_expr'
+mul_expr         STRING_LIT  mul_expr -> unary_expr mul_expr'
+mul_expr         adad        mul_expr -> unary_expr mul_expr'
+mul_expr         ashri       mul_expr -> unary_expr mul_expr'
+mul_expr         harf        mul_expr -> unary_expr mul_expr'
+mul_expr         laysa       mul_expr -> unary_expr mul_expr'
+mul_expr         mantiqi     mul_expr -> unary_expr mul_expr'
+mul_expr         nass        mul_expr -> unary_expr mul_expr'
+mul_expr'        !=          mul_expr' -> ε
+mul_expr'        %           mul_expr' -> mul_op unary_expr mul_expr'
+mul_expr'        )           mul_expr' -> ε
+mul_expr'        *           mul_expr' -> mul_op unary_expr mul_expr'
+mul_expr'        +           mul_expr' -> ε
+mul_expr'        ,           mul_expr' -> ε
+mul_expr'        -           mul_expr' -> ε
+mul_expr'        /           mul_expr' -> mul_op unary_expr mul_expr'
+mul_expr'        ;           mul_expr' -> ε
+mul_expr'        <           mul_expr' -> ε
+mul_expr'        <=          mul_expr' -> ε
+mul_expr'        ==          mul_expr' -> ε
+mul_expr'        >           mul_expr' -> ε
+mul_expr'        >=          mul_expr' -> ε
+mul_expr'        ]           mul_expr' -> ε
+mul_expr'        aw          mul_expr' -> ε
+mul_expr'        wa          mul_expr' -> ε
+mul_expr'        }           mul_expr' -> ε
+unary_expr       (           unary_expr -> primary
+unary_expr       -           unary_expr -> - unary_expr
+unary_expr       BOOL_LIT    unary_expr -> primary
+unary_expr       CHAR_LIT    unary_expr -> primary
+unary_expr       FLOAT_LIT   unary_expr -> primary
+unary_expr       IDENTIFIER  unary_expr -> primary
+unary_expr       INT_LIT     unary_expr -> primary
+unary_expr       STRING_LIT  unary_expr -> primary
+unary_expr       adad        unary_expr -> primary
+unary_expr       ashri       unary_expr -> primary
+unary_expr       harf        unary_expr -> primary
+unary_expr       laysa       unary_expr -> laysa unary_expr
+unary_expr       mantiqi     unary_expr -> primary
+unary_expr       nass        unary_expr -> primary
+primary          (           primary -> ( expr )
+primary          BOOL_LIT    primary -> literal
+primary          CHAR_LIT    primary -> literal
+primary          FLOAT_LIT   primary -> literal
+primary          IDENTIFIER  primary -> IDENTIFIER id_tail
+primary          INT_LIT     primary -> literal
+primary          STRING_LIT  primary -> literal
+primary          adad        primary -> type ( expr )
+primary          ashri       primary -> type ( expr )
+primary          harf        primary -> type ( expr )
+primary          mantiqi     primary -> type ( expr )
+primary          nass        primary -> type ( expr )
+id_tail          !=          id_tail -> ε
+id_tail          %           id_tail -> ε
+id_tail          (           id_tail -> ( arg_list )
+id_tail          )           id_tail -> ε
+id_tail          *           id_tail -> ε
+id_tail          +           id_tail -> ε
+id_tail          ,           id_tail -> ε
+id_tail          -           id_tail -> ε
+id_tail          /           id_tail -> ε
+id_tail          ;           id_tail -> ε
+id_tail          <           id_tail -> ε
+id_tail          <=          id_tail -> ε
+id_tail          ==          id_tail -> ε
+id_tail          >           id_tail -> ε
+id_tail          >=          id_tail -> ε
+id_tail          [           id_tail -> [ expr ]
+id_tail          ]           id_tail -> ε
+id_tail          aw          id_tail -> ε
+id_tail          wa          id_tail -> ε
+id_tail          }           id_tail -> ε
+eq_op            !=          eq_op -> !=
+eq_op            ==          eq_op -> ==
+rel_op           <           rel_op -> <
+rel_op           <=          rel_op -> <=
+rel_op           >           rel_op -> >
+rel_op           >=          rel_op -> >=
+add_op           +           add_op -> +
+add_op           -           add_op -> -
+mul_op           %           mul_op -> %
+mul_op           *           mul_op -> *
+mul_op           /           mul_op -> /
+literal          BOOL_LIT    literal -> BOOL_LIT
+literal          CHAR_LIT    literal -> CHAR_LIT
+literal          FLOAT_LIT   literal -> FLOAT_LIT
+literal          INT_LIT     literal -> INT_LIT
+literal          STRING_LIT  literal -> STRING_LIT

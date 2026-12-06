@@ -1,0 +1,51 @@
+## Semantic errors on purpose: the grammar is correct, the MEANING is wrong
+bidaya SemanticErrors {
+
+    dalla adad jama(adad a, adad b) {
+        arji a + b;
+    }
+
+    dalla adad bina_arji(adad x) {          ## E1: missing return on some path
+        idha (x > 0) {
+            arji x;
+        }
+    }
+
+    dalla farigh salam() {
+        arji 5;                             ## E2: farigh function returns a value
+    }
+
+    adad x = 10;
+    adad x = 20;                            ## E3: redeclared in the same scope
+    y = 5;                                  ## E4: y is not declared
+    adad n = "das";                         ## E5: nass assigned to adad
+    adad m = 2.5;                           ## E6: ashri -> adad needs a cast
+    mantiqi ok = x + 1;                     ## E7: adad assigned to mantiqi
+
+    idha (x) {                              ## E8: condition must be mantiqi
+        itba("x");
+    }
+
+    adad s = jama(1, 2, 3);                 ## E9: wrong number of arguments
+    adad t = jama("a", 2);                  ## E10: wrong argument type
+    adad u = salam();                       ## E11: farigh function used as a value
+    adad v = gayab(1);                      ## E12: function not declared
+
+    adad arr[3] = {1, 2, 3};
+    arr[5] = 1;                             ## E13: index out of bounds
+    x = arr;                                ## E14: array used without index
+    x = arr[1.5];                           ## E15: index must be adad
+
+    qif;                                    ## E16: qif outside loop/switch
+    arji 1;                                 ## E17: arji outside a function
+
+    ikhtar (x) {
+        hala 1: itba("one");
+        hala 1: itba("again");              ## E18: duplicate case
+    }
+
+    nass naam = "Ali" - 1;                  ## E19: '-' on nass
+    x = 10 / 0;                             ## E20: division by zero
+
+    itba("checked everything");
+} nihaya

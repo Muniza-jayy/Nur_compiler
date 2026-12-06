@@ -1,0 +1,99 @@
+LALR(1) TABLE: expression grammar
+=================================
+Augmented grammar (numbered productions):
+  (0) E' -> E
+  (1) E -> E + T
+  (2) E -> T
+  (3) T -> T * F
+  (4) T -> F
+  (5) F -> ( E )
+  (6) F -> id
+
+Canonical collection: 12 states
+I0:
+    [E' -> • E,  $]
+    [E -> • E + T,  $ / +]
+    [E -> • T,  $ / +]
+    [T -> • T * F,  $ / * / +]
+    [T -> • F,  $ / * / +]
+    [F -> • ( E ),  $ / * / +]
+    [F -> • id,  $ / * / +]
+    goto: E→I1, T→I2, F→I3, (→I4, id→I5
+I1:
+    [E' -> E •,  $]
+    [E -> E • + T,  $ / +]
+    goto: +→I6
+I2:
+    [E -> T •,  $ / ) / +]
+    [T -> T • * F,  $ / ) / * / +]
+    goto: *→I7
+I3:
+    [T -> F •,  $ / ) / * / +]
+I4:
+    [E -> • E + T,  ) / +]
+    [E -> • T,  ) / +]
+    [T -> • T * F,  ) / * / +]
+    [T -> • F,  ) / * / +]
+    [F -> • ( E ),  ) / * / +]
+    [F -> ( • E ),  $ / ) / * / +]
+    [F -> • id,  ) / * / +]
+    goto: E→I8, T→I2, F→I3, (→I4, id→I5
+I5:
+    [F -> id •,  $ / ) / * / +]
+I6:
+    [E -> E + • T,  $ / ) / +]
+    [T -> • T * F,  $ / ) / * / +]
+    [T -> • F,  $ / ) / * / +]
+    [F -> • ( E ),  $ / ) / * / +]
+    [F -> • id,  $ / ) / * / +]
+    goto: T→I9, F→I3, (→I4, id→I5
+I7:
+    [T -> T * • F,  $ / ) / * / +]
+    [F -> • ( E ),  $ / ) / * / +]
+    [F -> • id,  $ / ) / * / +]
+    goto: F→I10, (→I4, id→I5
+I8:
+    [E -> E • + T,  ) / +]
+    [F -> ( E • ),  $ / ) / * / +]
+    goto: +→I6, )→I11
+I9:
+    [E -> E + T •,  $ / ) / +]
+    [T -> T • * F,  $ / ) / * / +]
+    goto: *→I7
+I10:
+    [T -> T * F •,  $ / ) / * / +]
+I11:
+    [F -> ( E ) •,  $ / ) / * / +]
+
+Parsing table (sN = shift and go to state N, rN = reduce by production N):
+             ACTION                GOTO
+state  +   *   (    )   id   $   |  E  T  F 
+--------------------------------------------
+  0            s4       s5       |  1  2  3 
+  1    s6                   acc  |          
+  2    r2  s7       r2       r2  |          
+  3    r4  r4       r4       r4  |          
+  4            s4       s5       |  8  2  3 
+  5    r6  r6       r6       r6  |          
+  6            s4       s5       |     9  3 
+  7            s4       s5       |        10
+  8    s6          s11           |          
+  9    r1  s7       r1       r1  |          
+  10   r3  r3       r3       r3  |          
+  11   r5  r5       r5       r5  |          
+
+Conflicts: none
+
+LALR merges CLR states that have the same CORE (same LR(0) items):
+  LALR state 2 = CLR states 2, 9
+  LALR state 3 = CLR states 3, 10
+  LALR state 4 = CLR states 4, 11
+  LALR state 5 = CLR states 5, 12
+  LALR state 6 = CLR states 6, 15
+  LALR state 7 = CLR states 7, 17
+  LALR state 8 = CLR states 8, 18
+  LALR state 9 = CLR states 13, 19
+  LALR state 10 = CLR states 14, 20
+  LALR state 11 = CLR states 16, 21
+
+State count: LR(0)/SLR = 12, CLR = 22, LALR = 12

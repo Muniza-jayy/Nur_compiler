@@ -1,0 +1,214 @@
+SYNTAX-DIRECTED DEFINITIONS AND TRANSLATION (examples from Lecture 9)
+=====================================================================
+An SDD = context-free grammar + attributes + semantic rules.
+  synthesized attribute: computed from the CHILDREN  (flows up)
+  inherited attribute:   computed from the PARENT and LEFT SIBLINGS (flows down/right)
+  S-attributed SDD: only synthesized attributes → evaluate bottom-up
+  L-attributed SDD: inherited attributes only from parent / left siblings
+                    → evaluate in one depth-first left-to-right pass
+
+1) S-ATTRIBUTED SDD: desk calculator
+PRODUCTION  SEMANTIC RULES
+--------------------------
+L → E n     print(E.val)
+E → E1 + T  E.val = E1.val + T.val
+E → E1 - T  E.val = E1.val - T.val
+E → T       E.val = T.val
+T → T1 * F  T.val = T1.val × F.val
+T → T1 / F  T.val = T1.val / F.val
+T → F       T.val = F.val
+F → ( E )   F.val = E.val
+F → digit   F.val = digit.lexval
+
+ANNOTATED PARSE TREE for  3 * 5 + 4 n
+(S-attributed: every value is computed from the CHILDREN, so evaluate bottom-up)
+
+                               _______L.val=19________
+                              /                       \
+                 _________E.val=19___________         n
+                /                  |         \
+            E.val=15               +      T.val=4
+                |                            |
+        ____T.val=15______                F.val=4
+       /        |         \                  |
+    T.val=3     *      F.val=5        digit.lexval=4
+       |                  |
+    F.val=3        digit.lexval=5
+       |
+digit.lexval=3
+
+Result: L prints 19
+
+DEPENDENCY GRAPH: one node per attribute instance, an edge from each
+attribute to the attribute computed from it (12 nodes, 11 edges).
+The numbering below is a TOPOLOGICAL ORDER of the graph, i.e. a valid
+evaluation order (here: post-order = the order an LR parser reduces).
+
+#     ATTRIBUTE         DEPENDS ON  SEMANTIC RULE
+-------------------------------------------------
+(1)   digit.lexval = 3  —           from the lexer
+(2)   F.val = 3         (1)         F.val = digit.lexval
+(3)   T.val = 3         (2)         T.val = F.val
+(4)   digit.lexval = 5  —           from the lexer
+(5)   F.val = 5         (4)         F.val = digit.lexval
+(6)   T.val = 15        (3), (5)    T.val = T1.val * F.val = 3 * 5
+(7)   E.val = 15        (6)         E.val = T.val
+(8)   digit.lexval = 4  —           from the lexer
+(9)   F.val = 4         (8)         F.val = digit.lexval
+(10)  T.val = 4         (9)         T.val = F.val
+(11)  E.val = 19        (7), (10)   E.val = E1.val + T.val = 15 + 4
+(12)  L.val = 19        (11)        print(E.val) → prints 19
+
+---------------------------------------------------------------------
+ANNOTATED PARSE TREE for  (3 + 4) * (5 + 6) n
+(S-attributed: every value is computed from the CHILDREN, so evaluate bottom-up)
+
+                                          _________________L.val=77__________________
+                                         /                                           \
+                                     E.val=77                                        n
+                                         |
+                    _________________T.val=77__________________
+                   /                     |                     \
+                T.val=7                  *   ______________F.val=11_______________
+                   |                        /                  |                  \
+ _______________F.val=7_______________      (          ____E.val=11______         )
+/                  |                  \               /        |         \
+(          _____E.val=7______         )            E.val=5     +      T.val=6
+          /        |         \                        |                  |
+       E.val=3     +      T.val=4                  T.val=5            F.val=6
+          |                  |                        |                  |
+       T.val=3            F.val=4                  F.val=5        digit.lexval=6
+          |                  |                        |
+       F.val=3        digit.lexval=4           digit.lexval=5
+          |
+   digit.lexval=3
+
+Result: L prints 77
+
+DEPENDENCY GRAPH: one node per attribute instance, an edge from each
+attribute to the attribute computed from it (22 nodes, 21 edges).
+The numbering below is a TOPOLOGICAL ORDER of the graph, i.e. a valid
+evaluation order (here: post-order = the order an LR parser reduces).
+
+#     ATTRIBUTE         DEPENDS ON  SEMANTIC RULE
+-------------------------------------------------
+(1)   digit.lexval = 3  —           from the lexer
+(2)   F.val = 3         (1)         F.val = digit.lexval
+(3)   T.val = 3         (2)         T.val = F.val
+(4)   E.val = 3         (3)         E.val = T.val
+(5)   digit.lexval = 4  —           from the lexer
+(6)   F.val = 4         (5)         F.val = digit.lexval
+(7)   T.val = 4         (6)         T.val = F.val
+(8)   E.val = 7         (4), (7)    E.val = E1.val + T.val = 3 + 4
+(9)   F.val = 7         (8)         F.val = E.val
+(10)  T.val = 7         (9)         T.val = F.val
+(11)  digit.lexval = 5  —           from the lexer
+(12)  F.val = 5         (11)        F.val = digit.lexval
+(13)  T.val = 5         (12)        T.val = F.val
+(14)  E.val = 5         (13)        E.val = T.val
+(15)  digit.lexval = 6  —           from the lexer
+(16)  F.val = 6         (15)        F.val = digit.lexval
+(17)  T.val = 6         (16)        T.val = F.val
+(18)  E.val = 11        (14), (17)  E.val = E1.val + T.val = 5 + 6
+(19)  F.val = 11        (18)        F.val = E.val
+(20)  T.val = 77        (10), (19)  T.val = T1.val * F.val = 7 * 11
+(21)  E.val = 77        (20)        E.val = T.val
+(22)  L.val = 77        (21)        print(E.val) → prints 77
+
+---------------------------------------------------------------------
+2) L-ATTRIBUTED SDD with inherited attributes: T -> F T'
+PRODUCTION    SEMANTIC RULES
+----------------------------
+T → F T'      T'.inh = F.val ;  T.val = T'.syn
+T' → * F T1'  T1'.inh = T'.inh × F.val ;  T'.syn = T1'.syn
+T' → ε        T'.syn = T'.inh
+F → digit     F.val = digit.lexval
+
+ANNOTATED PARSE TREE for  3 * 5   (Lecture 9, slides 30-32)
+(L-attributed: T'.inh comes from the LEFT SIBLING F, T'.syn goes back UP)
+
+        ______T.val=15________
+       /                      \
+    F.val=3      ____T'.inh=3 T'.syn=15_____
+       |        /         |                 \
+digit.lexval=3  *      F.val=5     T'.inh=15 T'.syn=15
+                          |                 |
+                   digit.lexval=5           ε
+
+Evaluation order (depth-first, left to right: inherited values on the way
+DOWN, synthesized values on the way back UP):
+   1. F.val = digit.lexval = 3
+   2. T'.inh = F.val = 3                (inherited from left sibling F)
+   3. F.val = digit.lexval = 5
+   4. T1'.inh = T'.inh × F.val = 3 × 5 = 15
+   5. T'.syn = T'.inh = 15            (ε: pass the value back up)
+   6. T'.syn = T1'.syn = 15
+   7. T.val = T'.syn = 15             (synthesized from child T')
+
+---------------------------------------------------------------------
+3) L-ATTRIBUTED SDD for declarations: D -> T L
+PRODUCTION   SEMANTIC RULES
+---------------------------
+D → T L      L.in = T.type
+T → adad     T.type = adad
+T → ashri    T.type = ashri
+L → L1 , id  L1.in = L.in ;  addtype(id.entry, L.in)
+L → id       addtype(id.entry, L.in)
+
+ANNOTATED PARSE TREE for  adad a , b , c   (Lecture 9, slide 29)
+(L-attributed: the type flows from T to its RIGHT sibling L, then DOWN the L chain)
+
+      __________D__________
+     /                     \
+T.type=adad            L.in=adad_
+     |                /       |  \
+   adad           L.in=adad   ,  c
+                 /      |  \
+             L.in=adad  ,  b
+                 |
+                 a
+
+Actions executed (in order):
+  addtype(a, adad)   → symbol table: a : adad
+  addtype(b, adad)   → symbol table: b : adad
+  addtype(c, adad)   → symbol table: c : adad
+
+This is exactly how the Nur compiler handles  adad a, b, c;  — the type
+'adad' is inherited by every declarator and entered into the symbol table.
+
+---------------------------------------------------------------------
+4) SDT (TRANSLATION SCHEME): infix → postfix for  3 * 5 + 4
+Actions are placed at the END of each production (a postfix SDT), so they
+run exactly when the bottom-up parser REDUCES by that production.
+
+PRODUCTION  ACTION
+------------------
+E → E1 + T  { print('+') }
+E → E1 - T  { print('-') }
+E → T
+T → T1 * F  { print('*') }
+T → T1 / F  { print('/') }
+T → F
+F → ( E )
+F → digit   { print(digit.lexval) }
+
+STACK               INPUT                      PARSER ACTION      PRINTED
+-------------------------------------------------------------------------
+0                   digit * digit + digit n $  shift 6
+0 digit 6           * digit + digit n $        reduce F -> digit  3
+0 F 4               * digit + digit n $        reduce T -> F
+0 T 3               * digit + digit n $        shift 10
+0 T 3 * 10          digit + digit n $          shift 6
+0 T 3 * 10 digit 6  + digit n $                reduce F -> digit  5
+0 T 3 * 10 F 15     + digit n $                reduce T -> T * F  *
+0 T 3               + digit n $                reduce E -> T
+0 E 2               + digit n $                shift 8
+0 E 2 + 8           digit n $                  shift 6
+0 E 2 + 8 digit 6   n $                        reduce F -> digit  4
+0 E 2 + 8 F 4       n $                        reduce T -> F
+0 E 2 + 8 T 13      n $                        reduce E -> E + T  +
+0 E 2               n $                        shift 7
+0 E 2 n 7           $                          reduce L -> E n
+0 L 1               $                          accept
+
+Output: 3 5 * 4 +

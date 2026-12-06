@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+
+# macOS / Office
+.DS_Store
+~$*
+
+# Course material and other assignments (not part of this project; do not publish)
+*.pptx
+*.docx
+*.pdf
+
+# Generated pictures (re-create them with --*-dot options and Graphviz)
+*.dot
+*.png

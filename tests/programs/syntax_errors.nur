@@ -1,0 +1,32 @@
+## Syntax errors on purpose: the parser should report each one and keep going
+bidaya SyntaxErrors {
+    adad x = 5                       ## missing ';'
+    adad y = 10;
+
+    idha x > 3 {                     ## missing parentheses around the condition
+        itba("big");
+    }
+
+    talama (y > 0 {                  ## missing ')'
+        y -= 1;
+    }
+
+    illa {                           ## 'illa' without 'idha'
+        itba("orphan");
+    }
+
+    adad arr[] ;                     ## array without size needs an initializer
+    itba();                          ## itba needs a value
+    x + 1;                           ## not a statement (no assignment)
+
+    dalla adad f(adad a) {
+        arji a * ;                   ## missing operand
+    }
+
+    ikhtar (x) {
+        iftirad: itba("d");
+        hala 1: itba("one");         ## iftirad must be last
+    }
+
+    itba("still parsing after all the errors");
+} nihaya

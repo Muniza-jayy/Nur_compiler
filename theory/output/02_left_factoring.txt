@@ -1,0 +1,16 @@
+LEFT FACTORING
+==============
+Rule:  A -> α β1 | α β2    becomes    A -> α A'     A' -> β1 | β2
+
+Original rules (common prefixes):
+else_part -> illa block | illa if_stmt | ε
+primary -> literal | IDENTIFIER | IDENTIFIER [ expr ] | IDENTIFIER ( args ) | ( expr )
+statement -> IDENTIFIER = expr ; | IDENTIFIER [ expr ] = expr ; | IDENTIFIER ( args ) ;
+
+After left factoring (computed):
+else_part -> illa else_part' | ε
+else_part' -> block | if_stmt
+primary -> literal | IDENTIFIER primary' | ( expr )
+primary' -> ε | [ expr ] | ( args )
+statement -> IDENTIFIER statement'
+statement' -> = expr ; | [ expr ] = expr ; | ( args ) ;

@@ -1,0 +1,28 @@
+## Phase 6 practice: every optimization has something to do here
+## run with:  --input "6 3"
+bidaya Behtar {
+    adad a = 4;
+    adad b = a * 2;              ## constant propagation + folding: b = 8
+    adad c = b + 0;              ## algebraic simplification (x + 0)
+    adad d = c;                  ## copy propagation
+    adad e = d * 1;              ## algebraic simplification (x * 1)
+    adad unused = a + b;         ## dead code: never used
+
+    adad x;
+    adad y;
+    iqra(x, y);
+    adad p = x * y + 1;          ## x * y ...
+    adad q = x * y - 1;          ## ... is a common subexpression
+    adad r = x * 2;              ## strength reduction: x * 2 -> x + x
+    adad s = (y + 0) * 1;        ## algebraic simplification: y + 0 = y, y * 1 = y
+
+    adad total = 0;
+    likull (adad i = 0; i < 5; i += 1) {
+        total += (x - y) + i;    ## x - y is loop-invariant: moved before the loop
+    }
+
+    idha (a > 10) {              ## a is always 4: the branch is decided at compile time
+        itba("never printed");   ## unreachable code
+    }
+    itba(e, " ", p, " ", q, " ", r, " ", s, " ", total);
+} nihaya

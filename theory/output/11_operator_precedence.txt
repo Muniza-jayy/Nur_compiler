@@ -1,0 +1,45 @@
+OPERATOR-PRECEDENCE PARSING
+===========================
+Operator grammar (no ε, no two adjacent non-terminals):
+E -> E + T | T
+T -> T * F | F
+F -> ( E ) | id
+
+LEADING and TRAILING sets:
+NT  LEADING       TRAILING
+--------------------------
+E   { ( * + id }  { ) * + id }
+T   { ( * id }    { ) * id }
+F   { ( id }      { ) id }
+
+Precedence relation table (row = top-of-stack terminal, column = input):
+  a ⋖ b : b has higher precedence, shift
+  a ≐ b : same handle, shift
+  a ⋗ b : a has higher precedence, reduce
+    +  *  (  )  id  $
+---------------------
++   ⋗  ⋖  ⋖  ⋗  ⋖   ⋗
+*   ⋗  ⋗  ⋖  ⋗  ⋖   ⋗
+(   ⋖  ⋖  ⋖  ≐  ⋖
+)   ⋗  ⋗     ⋗      ⋗
+id  ⋗  ⋗     ⋗      ⋗
+$   ⋖  ⋖  ⋖     ⋖
+
+Parse of:  id + id * id
+STACK         INPUT           RELATION  ACTION
+----------------------------------------------
+$             id + id * id $  $ ⋖ id    shift id
+$ id          + id * id $     id ⋗ +    reduce id → N
+$ N           + id * id $     $ ⋖ +     shift +
+$ N +         id * id $       + ⋖ id    shift id
+$ N + id      * id $          id ⋗ *    reduce id → N
+$ N + N       * id $          + ⋖ *     shift *
+$ N + N *     id $            * ⋖ id    shift id
+$ N + N * id  $               id ⋗ $    reduce id → N
+$ N + N * N   $               * ⋗ $     reduce N * N → N
+$ N + N       $               + ⋗ $     reduce N + N → N
+$ N           $                         accept
+
+Result: ACCEPTED
+Note: '*' was reduced before '+' because + ⋖ * (higher precedence), and
+'+' ⋗ '+' makes + left-associative.

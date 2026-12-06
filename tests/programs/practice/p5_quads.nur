@@ -1,0 +1,5 @@
+bidaya Q {
+    adad b = 2, c = 3;
+    adad a = b * -c + b * -c;
+    itba(a);
+} nihaya

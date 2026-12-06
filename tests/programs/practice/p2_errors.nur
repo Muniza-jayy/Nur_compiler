@@ -1,0 +1,7 @@
+## Phase 2 practice: one lexical error per line
+bidaya Ghalat {
+    adad a = 5 @ 3;
+    ashri b = 12.;
+    nass s = "no end;
+    mantiqi k = a && b;
+} nihaya

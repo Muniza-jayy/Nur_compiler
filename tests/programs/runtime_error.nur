@@ -1,0 +1,9 @@
+## A run-time error: the index is only known while the program runs
+## run with:  --input "5"
+bidaya Ghalti {
+    adad arr[3];
+    adad i;
+    iqra(i);
+    arr[i] = 1;
+    itba("not reached");
+} nihaya

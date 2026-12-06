@@ -1,0 +1,10 @@
+
+## The smallest useful Nur program
+bidaya Salam {
+    adad umr = 20;
+    idha (umr >= 18) {
+        itba("Eligible");
+    } illa {
+        itba("Not Eligible");
+    }
+} nihaya

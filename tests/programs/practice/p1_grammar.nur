@@ -1,0 +1,8 @@
+## Phase 1 practice: precedence, associativity, dangling-else
+bidaya Qawaid {
+    adad x = 2 + 3 * 4;          ## * before +       -> 2 + (3 * 4)
+    adad y = 10 - 4 - 3;         ## left-assoc       -> (10 - 4) - 3
+    idha (x > y) {
+        idha (y > 0) { x = 1; } illa { x = 2; }   ## illa belongs to the INNER idha
+    }
+} nihaya

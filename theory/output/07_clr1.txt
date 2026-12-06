@@ -1,0 +1,139 @@
+CANONICAL LR(1) (CLR) ITEMS AND TABLE: expression grammar
+=========================================================
+Augmented grammar (numbered productions):
+  (0) E' -> E
+  (1) E -> E + T
+  (2) E -> T
+  (3) T -> T * F
+  (4) T -> F
+  (5) F -> ( E )
+  (6) F -> id
+
+Canonical collection: 22 states
+I0:
+    [E' -> • E,  $]
+    [E -> • E + T,  $ / +]
+    [E -> • T,  $ / +]
+    [T -> • T * F,  $ / * / +]
+    [T -> • F,  $ / * / +]
+    [F -> • ( E ),  $ / * / +]
+    [F -> • id,  $ / * / +]
+    goto: E→I1, T→I2, F→I3, (→I4, id→I5
+I1:
+    [E' -> E •,  $]
+    [E -> E • + T,  $ / +]
+    goto: +→I6
+I2:
+    [E -> T •,  $ / +]
+    [T -> T • * F,  $ / * / +]
+    goto: *→I7
+I3:
+    [T -> F •,  $ / * / +]
+I4:
+    [E -> • E + T,  ) / +]
+    [E -> • T,  ) / +]
+    [T -> • T * F,  ) / * / +]
+    [T -> • F,  ) / * / +]
+    [F -> • ( E ),  ) / * / +]
+    [F -> ( • E ),  $ / * / +]
+    [F -> • id,  ) / * / +]
+    goto: E→I8, T→I9, F→I10, (→I11, id→I12
+I5:
+    [F -> id •,  $ / * / +]
+I6:
+    [E -> E + • T,  $ / +]
+    [T -> • T * F,  $ / * / +]
+    [T -> • F,  $ / * / +]
+    [F -> • ( E ),  $ / * / +]
+    [F -> • id,  $ / * / +]
+    goto: T→I13, F→I3, (→I4, id→I5
+I7:
+    [T -> T * • F,  $ / * / +]
+    [F -> • ( E ),  $ / * / +]
+    [F -> • id,  $ / * / +]
+    goto: F→I14, (→I4, id→I5
+I8:
+    [E -> E • + T,  ) / +]
+    [F -> ( E • ),  $ / * / +]
+    goto: +→I15, )→I16
+I9:
+    [E -> T •,  ) / +]
+    [T -> T • * F,  ) / * / +]
+    goto: *→I17
+I10:
+    [T -> F •,  ) / * / +]
+I11:
+    [E -> • E + T,  ) / +]
+    [E -> • T,  ) / +]
+    [T -> • T * F,  ) / * / +]
+    [T -> • F,  ) / * / +]
+    [F -> • ( E ),  ) / * / +]
+    [F -> ( • E ),  ) / * / +]
+    [F -> • id,  ) / * / +]
+    goto: E→I18, T→I9, F→I10, (→I11, id→I12
+I12:
+    [F -> id •,  ) / * / +]
+I13:
+    [E -> E + T •,  $ / +]
+    [T -> T • * F,  $ / * / +]
+    goto: *→I7
+I14:
+    [T -> T * F •,  $ / * / +]
+I15:
+    [E -> E + • T,  ) / +]
+    [T -> • T * F,  ) / * / +]
+    [T -> • F,  ) / * / +]
+    [F -> • ( E ),  ) / * / +]
+    [F -> • id,  ) / * / +]
+    goto: T→I19, F→I10, (→I11, id→I12
+I16:
+    [F -> ( E ) •,  $ / * / +]
+I17:
+    [T -> T * • F,  ) / * / +]
+    [F -> • ( E ),  ) / * / +]
+    [F -> • id,  ) / * / +]
+    goto: F→I20, (→I11, id→I12
+I18:
+    [E -> E • + T,  ) / +]
+    [F -> ( E • ),  ) / * / +]
+    goto: +→I15, )→I21
+I19:
+    [E -> E + T •,  ) / +]
+    [T -> T • * F,  ) / * / +]
+    goto: *→I17
+I20:
+    [T -> T * F •,  ) / * / +]
+I21:
+    [F -> ( E ) •,  ) / * / +]
+
+Parsing table (sN = shift and go to state N, rN = reduce by production N):
+               ACTION                  GOTO
+state   +    *    (    )    id   $   |  E   T   F 
+--------------------------------------------------
+  0               s4        s5       |  1   2   3 
+  1     s6                      acc  |            
+  2     r2   s7                  r2  |            
+  3     r4   r4                  r4  |            
+  4              s11       s12       |  8   9   10
+  5     r6   r6                  r6  |            
+  6               s4        s5       |      13  3 
+  7               s4        s5       |          14
+  8    s15            s16            |            
+  9     r2  s17        r2            |            
+  10    r4   r4        r4            |            
+  11             s11       s12       |  18  9   10
+  12    r6   r6        r6            |            
+  13    r1   s7                  r1  |            
+  14    r3   r3                  r3  |            
+  15             s11       s12       |      19  10
+  16    r5   r5                  r5  |            
+  17             s11       s12       |          20
+  18   s15            s21            |            
+  19    r1  s17        r1            |            
+  20    r3   r3        r3            |            
+  21    r5   r5        r5            |            
+
+Conflicts: none
+
+Each item carries a LOOKAHEAD: [A -> α • β, a]. A reduction is
+made only on its lookahead, which is more precise than FOLLOW.

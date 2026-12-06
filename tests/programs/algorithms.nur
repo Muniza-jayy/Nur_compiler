@@ -1,0 +1,109 @@
+## A larger test: classic algorithms written in Nur
+bidaya Algorithms {
+    adad ginti = 0;                          ## global counter, changed inside functions
+    adad arr[5] = {5, 1, 4, 2, 3};
+
+    dalla adad fib(adad n) {                 ## recursion
+        ginti += 1;
+        idha (n < 2) {
+            arji n;
+        }
+        arji fib(n - 1) + fib(n - 2);
+    }
+
+    dalla adad gcd(adad a, adad b) {         ## while loop, local variable
+        talama (b != 0) {
+            adad t = a % b;
+            a = b;
+            b = t;
+        }
+        arji a;
+    }
+
+    dalla mantiqi awwal(adad n) {            ## prime test, return from inside a loop
+        idha (n < 2) {
+            arji khata;
+        }
+        likull (adad i = 2; i * i <= n; i += 1) {
+            idha (n % i == 0) {
+                arji khata;
+            }
+        }
+        arji sahih;
+    }
+
+    dalla farigh tarteeb() {                 ## bubble sort on the global array
+        likull (adad i = 0; i < 5; i += 1) {
+            likull (adad j = 0; j < 4 - i; j += 1) {
+                idha (arr[j] > arr[j + 1]) {
+                    adad tmp = arr[j];
+                    arr[j] = arr[j + 1];
+                    arr[j + 1] = tmp;
+                }
+            }
+        }
+    }
+
+    dalla mantiqi tick() {                   ## has a side effect
+        ginti += 1;
+        arji sahih;
+    }
+
+    itba("fib(10) = ", fib(10), ", calls = ", ginti);
+    itba("gcd(84, 36) = ", gcd(84, 36));
+
+    nass primes = "";
+    likull (adad n = 2; n < 30; n += 1) {
+        idha (laysa awwal(n)) {
+            istamir;
+        }
+        primes = primes + n + " ";
+    }
+    itba("primes: ", primes);
+
+    tarteeb();
+    nass s = "";
+    likull (adad i = 0; i < 5; i += 1) {
+        s += arr[i];
+    }
+    itba("sorted: ", s);
+
+    ginti = 0;                               ## short-circuit: tick() must not run
+    idha (khata wa tick()) {
+        itba("wrong");
+    }
+    idha (sahih aw tick()) {
+        itba("short-circuit ok, ginti = ", ginti);
+    }
+
+    adad k = 2;                              ## switch with fall-through
+    ikhtar (k) {
+        hala 1: itba("one");
+        hala 2: itba("two");
+        hala 3: itba("three"); qif;
+        iftirad: itba("other");
+    }
+
+    adad m = 0;                              ## do-while with continue
+    adad odd = 0;
+    ifal {
+        m += 1;
+        idha (m % 2 == 0) {
+            istamir;
+        }
+        odd += m;
+    } talama (m < 9);
+    itba("odd sum = ", odd);
+
+    ashri avg = (arr[0] + arr[4]) / 2.0;     ## floats, chars, casts
+    harf h = 'a';
+    harf agla = harf(h + 1);
+    itba("avg = ", avg, ", next = ", agla, ", code = ", adad(h));
+
+    adad nakal[5];                           ## whole-array copy (equivalent types)
+    nakal = arr;
+    nakal[0] = 100;
+    itba(arr[0], " ", nakal[0], " ", nakal[4]);
+
+    itba(-7 / 2, " ", -7 % 2, " ", 7 / -2);  ## integer division truncates toward zero
+} nihaya

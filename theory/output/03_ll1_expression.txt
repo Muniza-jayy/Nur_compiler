@@ -1,0 +1,51 @@
+FIRST, FOLLOW AND LL(1) TABLE: expression grammar
+==================================================
+Grammar:
+E -> T E'
+E' -> + T E' | ε
+T -> F T'
+T' -> * F T' | ε
+F -> ( E ) | id
+
+FIRST and FOLLOW sets:
+NON-TERMINAL  FIRST     FOLLOW
+------------------------------
+E             { ( id }  { $ ) }
+E'            { + ε }   { $ ) }
+T             { ( id }  { $ ) + }
+T'            { * ε }   { $ ) + }
+F             { ( id }  { $ ) * + }
+
+LL(1) parsing table M[A, a]  (empty cell = syntax error):
+M[A,a]  +          *          (        )     id      $
+------------------------------------------------------
+E                             E→T E'         E→T E'
+E'      E'→+ T E'                      E'→ε          E'→ε
+T                             T→F T'         T→F T'
+T'      T'→ε       T'→* F T'           T'→ε          T'→ε
+F                             F→( E )        F→id
+
+Conflicts: none, so the grammar is LL(1)
+
+LL(1) parse of:  id + id * id
+STEP  STACK        INPUT           ACTION
+-----------------------------------------
+1     $ E          id + id * id $  E -> T E'
+2     $ E' T       id + id * id $  T -> F T'
+3     $ E' T' F    id + id * id $  F -> id
+4     $ E' T' id   id + id * id $  match id
+5     $ E' T'      + id * id $     T' -> ε
+6     $ E'         + id * id $     E' -> + T E'
+7     $ E' T +     + id * id $     match +
+8     $ E' T       id * id $       T -> F T'
+9     $ E' T' F    id * id $       F -> id
+10    $ E' T' id   id * id $       match id
+11    $ E' T'      * id $          T' -> * F T'
+12    $ E' T' F *  * id $          match *
+13    $ E' T' F    id $            F -> id
+14    $ E' T' id   id $            match id
+15    $ E' T'      $               T' -> ε
+16    $ E'         $               E' -> ε
+17    $            $               accept
+
+Result: ACCEPTED

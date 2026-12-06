@@ -1,0 +1,16 @@
+## Every line below contains a lexical error (on purpose)
+bidaya LexErrors {
+    adad a = 5 @ 3;                 ## invalid character '@'
+    ashri b = 12.;                  ## missing digit after '.'
+    ashri c = .5;                   ## missing digit before '.'
+    adad d = 12abc;                 ## malformed number
+    ashri e = 1.2.3;                ## malformed number
+    harf f = '';                    ## empty char literal
+    harf g = 'ab';                  ## more than one character
+    nass h = "no end;               ## unterminated string
+    nass i = "bad \q escape";       ## invalid escape
+    adad j = 99999999999;           ## integer too large
+    mantiqi k = laysa a && b;       ## '&' is not Nur (use wa)
+    adad this_identifier_name_is_way_too_long_for_nur = 1;
+} nihaya
+#* this comment never ends

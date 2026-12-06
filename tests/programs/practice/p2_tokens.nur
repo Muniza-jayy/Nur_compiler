@@ -1,0 +1,8 @@
+## Phase 2 practice: look at every token
+bidaya Mashq {
+    adad umr = 20;
+    ashri tool = 5.7;
+    idha (umr >= 18 wa tool > 5.0) {
+        itba("Baligh");
+    }
+} nihaya

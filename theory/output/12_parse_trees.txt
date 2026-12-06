@@ -1,0 +1,123 @@
+PARSE TREES AND SYNTAX TREES (examples from Lecture 9, slides 20 and 22)
+=======================================================================
+A PARSE TREE has a node for every grammar symbol of the derivation, so a
+node has as many children as its production's right side (E -> E + T gives
+3 children). A SYNTAX TREE keeps only operators (interior nodes) and
+operands (leaves), so for binary operators it is a binary tree.
+
+Generate these for any expression with:
+    python3 theory/parse_tree_demo.py "3 * 5 + 4"
+
+-----------------------------------------------------------------------
+Input: 3 * 5 + 4
+
+1) PARSE TREE, bottom-up (SLR parser), grammar of Lecture 9:
+L -> E n
+E -> E + T | E - T | T
+T -> T * F | T / F | F
+F -> ( E ) | digit
+   (15 nodes; every node has the children of the production used)
+
+        ___L___
+       /       \
+    ___E____   n
+   /     |  \
+   E     +  T
+   |        |
+ __T__      F
+/  |  \     |
+T  *  F     4
+|     |
+F     5
+|
+3
+
+2) PARSE TREE, top-down (LL(1) parser), same language without left recursion:
+E  -> T E'
+E' -> + T E' | - T E' | ε
+T  -> F T'
+T' -> * F T' | / F T' | ε
+F  -> ( E ) | digit
+   (19 nodes; note the E', T' and ε nodes)
+
+    ______E_______
+   /              \
+ __T__        ___E'_____
+/     \      /    |     \
+F   _T'___   +   _T_   E'
+|  /  |   \     /   \   |
+3  *  F  T'     F  T'   ε
+      |   |     |   |
+      5   ε     4   ε
+
+3) SYNTAX TREE (binary): operators inside, operands at the leaves:
+
+  _+
+ /  \
+ *  4
+/ \
+3 5
+
+-----------------------------------------------------------------------
+Input: (3 + 4) * (5 + 6)
+
+1) PARSE TREE, bottom-up (SLR parser), grammar of Lecture 9:
+L -> E n
+E -> E + T | E - T | T
+T -> T * F | T / F | F
+F -> ( E ) | digit
+   (30 nodes; every node has the children of the production used)
+
+                ________L________
+               /                 \
+               E                 n
+               |
+       ________T________
+      /        |        \
+      T        *   _____F_____
+      |           /     |     \
+ _____F_____      (   __E__   )
+/     |     \        /  |  \
+(   __E__   )        E  +  T
+   /  |  \           |     |
+   E  +  T           T     F
+   |     |           |     |
+   T     F           F     6
+   |     |           |
+   F     4           5
+   |
+   3
+
+2) PARSE TREE, top-down (LL(1) parser), same language without left recursion:
+E  -> T E'
+E' -> + T E' | - T E' | ε
+T  -> F T'
+T' -> * F T' | / F T' | ε
+F  -> ( E ) | digit
+   (44 nodes; note the E', T' and ε nodes)
+
+                            ________________E_________________
+                           /                                  \
+             ______________T______________                   E'
+            /                             \                   |
+ ___________F___________    _____________T'_______________    ε
+/         |             \  /              |               \
+(     ____E____         )  *   ___________F___________   T'
+     /         \              /         |             \   |
+    _T_    ___E'_____         (     ____E____         )   ε
+   /   \  /    |     \             /         \
+   F  T'  +   _T_   E'            _T_    ___E'_____
+   |   |     /   \   |           /   \  /    |     \
+   3   ε     F  T'   ε           F  T'  +   _T_   E'
+             |   |               |   |     /   \   |
+             4   ε               5   ε     F  T'   ε
+                                           |   |
+                                           6   ε
+
+3) SYNTAX TREE (binary): operators inside, operands at the leaves:
+
+  _*_
+ /   \
+ +   +
+/ \ / \
+3 4 5 6

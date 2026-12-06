@@ -1,0 +1,25 @@
+## Phase 4 practice: a CORRECT program that uses scopes, coercion and overloading
+bidaya Maani {
+    dalla adad jama(adad a, adad b) { arji a + b; }
+    dalla ashri jama(ashri a, ashri b) { arji a + b; }
+
+    adad x = 5;
+    ashri y = x * 2;              ## adad -> ashri (implicit widening)
+    harf h = 'A';
+    adad code = h + 1;            ## harf -> adad in arithmetic
+    nass msg = "x = " + x;        ## '+' on nass: concatenation (adad -> nass)
+
+    itba(jama(1, 2));             ## picks jama(adad, adad)   (exact match)
+    itba(jama(1.5, 2.5));         ## picks jama(ashri, ashri) (exact match)
+    itba(jama(1, 2.5));           ## picks jama(ashri, ashri) (1 widened to ashri)
+
+    {
+        ashri x = 3.14;           ## a NEW x in an inner scope (shadows the outer x)
+        itba(x);
+    }
+    itba(x);                      ## the outer x again (adad)
+
+    adad a[3] = {1, 2, 3};
+    adad b[3];
+    b = a;                        ## allowed: adad[3] and adad[3] are equivalent
+} nihaya

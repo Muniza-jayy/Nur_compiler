@@ -1,0 +1,15 @@
+## The running example of docs/TEAM_NOTES.md
+bidaya Misal {
+    dalla adad murabba(adad n) {
+        arji n * n;
+    }
+
+    adad a;
+    iqra(a);
+    adad b = a * 2 + murabba(3);
+    idha (b > 10) {
+        itba("bara: ", b);
+    } illa {
+        itba("chhota");
+    }
+} nihaya

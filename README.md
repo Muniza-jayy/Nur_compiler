@@ -227,6 +227,7 @@ theory/run_demos.py ─── grammar_tools.py, parse_tree_demo.py, sdd_demo.py 
 ## 5. Project layout
 
 **Team:** who owns which part (front end / middle / back end) and how we work together on GitHub → [docs/TEAM.md](docs/TEAM.md)
+**Start here to understand the project:** one example program followed through every phase → [docs/TEAM_NOTES.md](docs/TEAM_NOTES.md)
 
 ```
 cc/

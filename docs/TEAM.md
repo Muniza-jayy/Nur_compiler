@@ -6,8 +6,9 @@ and **back end** (optimizing and producing machine code). Each member **owns** o
 they maintain its code, tests and documents, and present it in the viva.
 
 > The project rules say every member must understand the **whole** project, not only
-> their own part. So each member should also read the other parts' sections in
-> [REVISION.md](REVISION.md) and run their tests.
+> their own part. **Start with [TEAM_NOTES.md](TEAM_NOTES.md)**: one program followed through
+> every phase, with the hand-off points between our three parts. Then read the other
+> parts' sections in [REVISION.md](REVISION.md) and run their tests.
 
 | | Member 1: Front end | Member 2: Middle | Member 3: Back end |
 |---|---|---|---|
